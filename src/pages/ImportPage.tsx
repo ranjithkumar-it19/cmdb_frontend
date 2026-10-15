@@ -88,6 +88,19 @@ export default function ImportPage() {
       {/* ─── MAIN WIZARD ZONE (#ffffff canvas ground) ─── */}
       <section className="bg-[#ffffff] py-8 px-6">
         <div className="max-w-7xl mx-auto">
+          {step === 'upload' && (
+            <div className="mb-3 flex justify-end">
+              <button
+                type="button"
+                onClick={handleDownloadTemplate}
+                className="sap-button-outline"
+              >
+                <Download className="h-4 w-4" />
+                <span>CSV Template</span>
+              </button>
+            </div>
+          )}
+
           {error && (
             <div className="mb-6 flex items-start gap-2.5 rounded-[8px] bg-[#fff0f2] border border-[#f5b8c0] p-4 text-[14px] text-[#ba0517]">
               <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
@@ -121,14 +134,6 @@ export default function ImportPage() {
                   Required headers: <span className="font-mono text-[#000000]">hostname, primary_ip, asset_type</span>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleDownloadTemplate}
-                className="sap-button-outline mx-auto mt-4"
-              >
-                <Download className="h-4 w-4" />
-                <span>Download CSV Template</span>
-              </button>
             </div>
           )}
 
