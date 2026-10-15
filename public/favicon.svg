@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="atlas-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066ee"/>
+      <stop offset="100%" stop-color="#003c9e"/>
+    </linearGradient>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d0e5ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Badge with Rounded Rect -->
+  <rect width="64" height="64" rx="14" fill="url(#atlas-bg)"/>
+  
+  <!-- Outer Subtle Border -->
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+
+  <!-- Discovery Network Orbit Rings -->
+  <circle cx="32" cy="32" r="22" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="32" r="15" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.5"/>
+
+  <!-- Stylized Shield & Atlas Monogram -->
+  <path d="M32 13L45 18V29C45 38 39 45.5 32 48.5C25 45.5 19 38 19 29V18L32 13Z" 
+        fill="#0040b0" 
+        stroke="url(#shield-grad)" 
+        stroke-width="2.5" 
+        stroke-linejoin="round"/>
+
+  <!-- Atlas "A" Peak -->
+  <path d="M32 20L25 36H39L32 20Z" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M22 36H42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <!-- Central Pulse Radar Point -->
+  <circle cx="32" cy="30" r="3" fill="#0057d2"/>
+  <circle cx="32" cy="30" r="1.5" fill="#38bdf8"/>
+
+  <!-- Network Topology Endpoints -->
+  <circle cx="19" cy="18" r="2.5" fill="#38bdf8"/>
+  <circle cx="45" cy="18" r="2.5" fill="#38bdf8"/>
+  <circle cx="32" cy="48.5" r="2.5" fill="#38bdf8"/>
+</svg>
