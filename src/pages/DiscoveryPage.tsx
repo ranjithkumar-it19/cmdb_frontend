@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { discoveryApi } from '../api/client';
 import type { DiscoverySource, DiscoveryJob, DiscoveryJobEvent } from '../types';
 import {
-  Play, Loader2, RefreshCw, Radio, X
+  Play, Loader2, Radio, X
 } from 'lucide-react';
 
 export default function DiscoveryPage() {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { auditApi } from '../api/client';
 import type { AuditLog } from '../types';
-import { Shield, Loader2, CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 const statusIcon: Record<string, any> = {
   success: CheckCircle2,

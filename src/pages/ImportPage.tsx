@@ -121,6 +121,14 @@ export default function ImportPage() {
                   Required headers: <span className="font-mono text-[#000000]">hostname, primary_ip, asset_type</span>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={handleDownloadTemplate}
+                className="sap-button-outline mx-auto mt-4"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download CSV Template</span>
+              </button>
             </div>
           )}
 

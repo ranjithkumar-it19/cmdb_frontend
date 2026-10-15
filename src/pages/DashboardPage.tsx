@@ -5,14 +5,13 @@ import type { DashboardSummary, DiscoveryJob } from '../types';
 import {
   Server, Monitor, Package,
   AlertTriangle, History, Loader2, Play, CheckCircle2,
-  ArrowRight, RefreshCw, Cpu
+  ArrowRight, Cpu
 } from 'lucide-react';
 
 export default function DashboardPage() {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [recentJobs, setRecentJobs] = useState<DiscoveryJob[]>([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const navigate = useNavigate();
 
   const loadData = async () => {
@@ -27,7 +26,6 @@ export default function DashboardPage() {
       console.error('Failed to load dashboard data:', err);
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
@@ -36,11 +34,6 @@ export default function DashboardPage() {
     const interval = setInterval(loadData, 15000);
     return () => clearInterval(interval);
   }, []);
-
-  const handleRefresh = () => {
-    setRefreshing(true);
-    loadData();
-  };
 
   if (loading) {
     return (

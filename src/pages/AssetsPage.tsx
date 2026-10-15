@@ -4,7 +4,7 @@ import { assetsApi } from '../api/client';
 import type { PaginatedAssets } from '../types';
 import {
   Search, Download, ChevronLeft, ChevronRight, Loader2,
-  Server, Monitor, Wifi, Filter, RefreshCw
+  Server, Monitor, Wifi, Filter
 } from 'lucide-react';
 
 const typeIcons: Record<string, any> = {
@@ -72,7 +72,7 @@ export default function AssetsPage() {
   const handleExportCsv = async () => {
     try {
       const token = localStorage.getItem('atlas_token');
-      const res = await fetch('/api/v1/assets/export', {
+      const res = await fetch(assetsApi.exportCsv(), {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) throw new Error(`Export failed: ${res.status}`);
@@ -144,6 +144,14 @@ export default function AssetsPage() {
               <option value="maintenance">Maintenance</option>
               <option value="decommissioned">Decommissioned</option>
             </select>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#c2c8cf] bg-[#ffffff] px-3 py-2 text-[13px] text-[#223548] hover:bg-[#eaecee]"
+            >
+              <Download className="h-4 w-4" />
+              Export CSV
+            </button>
           </div>
         </div>
       </section>

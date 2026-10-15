@@ -1,9 +1,9 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { relationshipsApi } from '../api/client';
-import type { TopologyGraphResponse, TopologyNode, TopologyEdge } from '../types';
+import type { TopologyGraphResponse } from '../types';
 import {
-  Network, Server, Monitor, Wifi, RefreshCw, ZoomIn, ZoomOut,
-  Maximize2, ArrowRight, Layers, Info, CheckCircle2, AlertCircle, ExternalLink
+  Server, Monitor, Wifi, RefreshCw, ZoomIn, ZoomOut,
+  Maximize2, ArrowRight, Layers, Info, ExternalLink
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -23,7 +23,6 @@ const relColors: Record<string, string> = {
 
 export default function TopologyPage() {
   const [data, setData] = useState<TopologyGraphResponse | null>(null);
-  const [loading, setLoading] = useState(true);
   const [inferring, setInferring] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [typeFilter, setTypeFilter] = useState('all');
@@ -33,7 +32,6 @@ export default function TopologyPage() {
   const dragStart = useRef({ x: 0, y: 0 });
 
   const loadGraph = async () => {
-    setLoading(true);
     try {
       const res = await relationshipsApi.graph();
       setData(res);
@@ -42,8 +40,6 @@ export default function TopologyPage() {
       }
     } catch (err) {
       console.error('Failed to load topology graph:', err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -160,6 +156,16 @@ export default function TopologyPage() {
 
           {/* Canvas Controls */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleInfer}
+              disabled={inferring}
+              className="inline-flex items-center gap-2 rounded-[4px] border border-[#c2c8cf] bg-[#ffffff] px-2.5 py-1.5 text-[#223548] hover:bg-[#eaecee] disabled:cursor-wait disabled:opacity-60"
+              title="Infer relationships from asset inventory"
+            >
+              <RefreshCw className={`h-4 w-4 ${inferring ? 'animate-spin' : ''}`} />
+              {inferring ? 'Inferring...' : 'Infer Links'}
+            </button>
             <button
               onClick={() => setZoom(z => Math.min(2, z + 0.15))}
               className="p-1.5 bg-[#ffffff] border border-[#c2c8cf] rounded-[4px] hover:bg-[#eaecee] text-[#223548]"

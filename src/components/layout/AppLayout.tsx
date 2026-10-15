@@ -3,8 +3,8 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { clearAuth, getStoredUser } from '../../utils/auth';
 import {
   LayoutDashboard, Server, Upload, Play, Package,
-  Shield, LogOut, Search, Bell, User as UserIcon, HelpCircle,
-  Menu, ChevronRight, ChevronDown, ExternalLink, Activity, Network
+  Shield, LogOut, User as UserIcon,
+  Menu, ChevronRight, ChevronDown, Activity, Network
 } from 'lucide-react';
 
 interface AppLayoutProps {
@@ -23,7 +23,6 @@ const navItems = [
 
 export default function AppLayout({ children }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const [globalSearch, setGlobalSearch] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -48,12 +47,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
     setUserMenuOpen(false);
     clearAuth();
     navigate('/login');
-  };
-
-  const handleGlobalSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && globalSearch.trim()) {
-      navigate(`/assets?search=${encodeURIComponent(globalSearch.trim())}`);
-    }
   };
 
   const currentNav = navItems.find(item => location.pathname.startsWith(item.to));

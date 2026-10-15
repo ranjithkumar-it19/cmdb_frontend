@@ -1,7 +1,7 @@
 import { useEffect, useState, Fragment } from 'react';
 import { softwareApi } from '../api/client';
 import type { SoftwareProduct, SoftwareInstallation } from '../types';
-import { Search, Loader2, ChevronDown, ChevronRight, Server, RefreshCw } from 'lucide-react';
+import { Search, Loader2, ChevronDown, ChevronRight, Server } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function SoftwarePage() {
