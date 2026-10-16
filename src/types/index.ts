@@ -233,3 +233,190 @@ export interface TopologyGraphResponse {
   edges: TopologyEdge[];
 }
 
+export interface VulnerabilityItem {
+  id: string;
+  cve_id: string;
+  title: string;
+  description: string | null;
+  risk_score: number;
+  severity: string;
+  patch_available: boolean;
+  exploited_in_wild: boolean;
+  vendor: string;
+  affected_product: string;
+  affected_assets_count: number;
+  is_ignored: boolean;
+  published_at: string | null;
+}
+
+export interface LifecyclePeriod {
+  period: string;
+  supported: number;
+  end_of_life: number;
+  end_of_support: number;
+}
+
+export interface DepartmentUserShare {
+  department: string;
+  count: number;
+  percentage: number;
+  color: string;
+}
+
+export interface DepartmentVulnBar {
+  department: string;
+  count: number;
+  color: string;
+}
+
+export interface VendorProductCount {
+  vendor: string;
+  count: number;
+  products: { name: string; count: number }[];
+}
+
+export interface AcmeRiskReviewResponse {
+  dashboard_title: string;
+  total_assets: number;
+  assets_trend_pct: number;
+  total_software_titles: number;
+  software_trend_pct: number;
+  total_users: number;
+  users_trend_pct: number;
+  lifecycle_progression: LifecyclePeriod[];
+  users_by_department: DepartmentUserShare[];
+  vulnerabilities_by_department: Record<string, DepartmentVulnBar[]>;
+  servers_at_risk_by_severity: Record<string, number>;
+}
+
+export interface MonthlyVulnTrend {
+  month: string;
+  critical: number;
+  high: number;
+  medium: number;
+}
+
+export interface VulnerableAssetsOverviewResponse {
+  total_vulnerabilities: number;
+  new_vulnerabilities: number;
+  vulnerable_assets: number;
+  cves: VulnerabilityItem[];
+  vulnerabilities_by_severity: Record<string, number>;
+  vulnerable_assets_over_time: MonthlyVulnTrend[];
+  patch_info: Record<string, number>;
+  exploited_in_wild: Record<string, number>;
+  vendor_affected_products: VendorProductCount[];
+}
+
+export interface HardwareWarrantyItem {
+  id: string;
+  asset_name: string;
+  asset_type: string;
+  manufacturer: string;
+  model: string;
+  serial_number: string;
+  purchase_date: string | null;
+  warranty_expiration: string;
+  warranty_status: 'active' | 'expiring_30d' | 'expiring_90d' | 'expired';
+  support_tier: string;
+  estimated_replacement_cost: number;
+  location: string | null;
+}
+
+export interface HardwareLifecycleResponse {
+  total_tracked_assets: number;
+  active_warranty: number;
+  expiring_soon_30d: number;
+  expiring_soon_90d: number;
+  expired_warranty: number;
+  total_replacement_budget: number;
+  vendor_distribution: Record<string, number>;
+  warranty_by_type: Record<string, Record<string, number>>;
+  hardware_items: HardwareWarrantyItem[];
+}
+
+export interface OSAssetItem {
+  id: string;
+  hostname: string;
+  ip_address: string;
+  operating_system: string;
+  os_version: string;
+  os_family: 'windows' | 'linux' | 'macos';
+  support_status: 'supported' | 'extended' | 'end_of_life' | 'end_of_support';
+  eol_date: string;
+  win11_ready: boolean | null;
+  asset_type: string;
+}
+
+export interface OSFamilySummary {
+  name: string;
+  version: string;
+  family: string;
+  count: number;
+  support_status: string;
+  eol_date: string;
+  percent: number;
+}
+
+export interface OSLifecycleResponse {
+  total_systems: number;
+  fully_supported: number;
+  extended_support: number;
+  end_of_life: number;
+  end_of_support: number;
+  win10_eol_countdown_days: number;
+  win11_ready_percentage: number;
+  os_families: OSFamilySummary[];
+  systems: OSAssetItem[];
+}
+
+export interface SecurityInsightFinding {
+  id: string;
+  category: 'exposure' | 'compliance' | 'hygiene' | 'security';
+  title: string;
+  description: string;
+  severity: 'critical' | 'high' | 'medium' | 'low';
+  affected_count: number;
+  recommended_action: string;
+  impact: string;
+  detected_at: string;
+}
+
+export interface SecurityInsightsResponse {
+  total_findings: number;
+  critical_findings: number;
+  high_findings: number;
+  compliance_score: number;
+  findings: SecurityInsightFinding[];
+}
+export interface TopologyNode {
+  id: string;
+  label: string;
+  type: string;
+  status: string;
+  ip?: string | null;
+  tier?: string | null;
+  manufacturer?: string | null;
+  model?: string | null;
+  operating_system?: string | null;
+  environment?: string | null;
+  department?: string | null;
+  mac_addresses?: string | null;
+  cpu_info?: string | null;
+  memory_gb?: number | null;
+  storage_gb?: number | null;
+  lifecycle_status?: string | null;
+}
+
+export interface TopologyEdge {
+  id: string;
+  source: string;
+  target: string;
+  type: string;
+  confidence: number;
+}
+
+export interface TopologyGraphResponse {
+  nodes: TopologyNode[];
+  edges: TopologyEdge[];
+}

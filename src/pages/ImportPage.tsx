@@ -89,13 +89,16 @@ export default function ImportPage() {
       <section className="bg-[#ffffff] py-8 px-6">
         <div className="max-w-7xl mx-auto">
           {step === 'upload' && (
-            <div className="mb-3 flex justify-end">
+            <div className="max-w-2xl mx-auto mb-3 flex items-center justify-between">
+              <span className="text-[12px] font-medium text-slate-500">
+                Bulk Asset Import (.csv)
+              </span>
               <button
                 type="button"
                 onClick={handleDownloadTemplate}
-                className="sap-button-outline"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-[12px] font-semibold text-slate-700 bg-white border border-[#e6e8eb] hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900 rounded-md shadow-xs transition-all duration-150 cursor-pointer group active:scale-[0.98]"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-3.5 w-3.5 text-slate-400 group-hover:text-blue-600 transition-colors" />
                 <span>CSV Template</span>
               </button>
             </div>
@@ -151,13 +154,16 @@ export default function ImportPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <button onClick={reset} className="sap-button-outline">
+                  <button
+                    onClick={reset}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[12px] font-semibold text-slate-700 bg-white border border-[#e6e8eb] hover:bg-slate-50 hover:border-slate-300 rounded-lg shadow-xs transition-colors cursor-pointer"
+                  >
                     Choose Another File
                   </button>
                   <button
                     onClick={handleExecuteImport}
                     disabled={loading}
-                    className="sap-button-primary"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-semibold text-white bg-[#181929] hover:bg-[#26273f] rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
                     <span>Confirm & Ingest Assets</span>
@@ -231,11 +237,17 @@ export default function ImportPage() {
                 </div>
 
                 <div className="mt-8 flex justify-center gap-3">
-                  <button onClick={reset} className="sap-button-outline">
+                  <button
+                    onClick={reset}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-semibold text-slate-700 bg-white border border-[#e6e8eb] hover:bg-slate-50 hover:border-slate-300 rounded-lg shadow-xs transition-colors cursor-pointer"
+                  >
                     <RotateCcw className="h-4 w-4" />
                     <span>Import Another File</span>
                   </button>
-                  <a href="/assets" className="sap-button-primary">
+                  <a
+                    href="/assets"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-semibold text-white bg-[#181929] hover:bg-[#26273f] rounded-lg shadow-xs transition-colors cursor-pointer"
+                  >
                     <span>View Asset Inventory</span>
                   </a>
                 </div>

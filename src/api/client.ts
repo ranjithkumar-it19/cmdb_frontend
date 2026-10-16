@@ -114,3 +114,28 @@ export const relationshipsApi = {
   create: (data: { source_asset_id: string; target_asset_id: string; relationship_type: string; confidence?: number }) =>
     request<import('../types').RelationshipRecord>('/relationships', { method: 'POST', body: JSON.stringify(data) }),
 };
+
+// Atlas Risk Insights & Telemetry
+export const riskInsightsApi = {
+  acmeRiskReview: () => request<import('../types').AcmeRiskReviewResponse>('/risk-insights/acme-risk-review'),
+  vulnerableAssets: (params?: { search?: string; severity?: string; vendor?: string; show_ignored?: boolean }) => {
+    const qs = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== '' && v !== null) qs.set(k, String(v));
+      });
+    }
+    return request<import('../types').VulnerableAssetsOverviewResponse>(`/risk-insights/vulnerable-assets?${qs}`);
+  },
+  ignoreVulnerability: (cveId: string, ignore = true) =>
+    request<import('../types').VulnerabilityItem>(`/risk-insights/vulnerabilities/${encodeURIComponent(cveId)}/ignore?ignore=${ignore}`, {
+      method: 'POST',
+    }),
+  hardwareLifecycle: () =>
+    request<import('../types').HardwareLifecycleResponse>('/risk-insights/hardware-lifecycle'),
+  osLifecycle: () =>
+    request<import('../types').OSLifecycleResponse>('/risk-insights/os-lifecycle'),
+  securityInsights: () =>
+    request<import('../types').SecurityInsightsResponse>('/risk-insights/security-insights'),
+};
+

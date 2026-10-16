@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { assetsApi } from '../api/client';
 import type { PaginatedAssets } from '../types';
 import {
-  Search, Download, ChevronLeft, ChevronRight, Loader2,
+  Search, Download, Upload, ChevronLeft, ChevronRight, Loader2,
   Server, Monitor, Wifi, Filter
 } from 'lucide-react';
 
@@ -144,6 +144,13 @@ export default function AssetsPage() {
               <option value="maintenance">Maintenance</option>
               <option value="decommissioned">Decommissioned</option>
             </select>
+            <Link
+              to="/import"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#c2c8cf] bg-[#ffffff] px-3 py-2 text-[13px] text-[#223548] hover:bg-[#eaecee]"
+            >
+              <Upload className="h-4 w-4 text-[#181929]" />
+              Import CSV
+            </Link>
             <button
               type="button"
               onClick={handleExportCsv}
