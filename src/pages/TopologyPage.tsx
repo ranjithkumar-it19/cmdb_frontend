@@ -22,7 +22,6 @@ import {
   Sliders,
   ChevronRight,
   Sparkles,
-  Shield,
   HardDrive,
   Cpu,
   Layers3,
@@ -283,7 +282,6 @@ export default function TopologyPage() {
   const [cmdbGraph, setCmdbGraph] = useState<TopologyGraphResponse>(DEFAULT_CMDB_GRAPH);
   const [activeView, setActiveView] = useState<'graph' | 'rack'>('graph');
   const [layoutName, setLayoutName] = useState<LayoutAlgorithm>('circle');
-  const [inferring, setInferring] = useState(false);
   const [selectedNode, setSelectedNode] = useState<TopologyNode | null>(null);
   const [selectedNodeNeighbors, setSelectedNodeNeighbors] = useState<Array<{ id: string; label: string; relType: string }>>([]);
   const [search, setSearch] = useState('');
@@ -308,18 +306,6 @@ export default function TopologyPage() {
   useEffect(() => {
     loadGraph();
   }, [loadGraph]);
-
-  const handleInfer = async () => {
-    setInferring(true);
-    try {
-      await relationshipsApi.infer();
-      await loadGraph();
-    } catch (err) {
-      console.error('Topology inference failed:', err);
-    } finally {
-      setInferring(false);
-    }
-  };
 
   // Build Cytoscape element definitions from CMDB data
   const elements = useMemo(() => {
@@ -424,9 +410,6 @@ export default function TopologyPage() {
             'height': 38,
             'border-width': 2,
             'border-color': '#ffffff',
-            'shadow-blur': 10,
-            'shadow-color': 'rgba(0,0,0,0.18)',
-            'shadow-opacity': 0.8,
             'transition-property': 'background-color, border-color, width, height',
             'transition-duration': 0.2,
           },

@@ -6,7 +6,6 @@ import {
   Play,
   Loader2,
   CheckCircle2,
-  AlertTriangle,
   Clock,
   ShieldCheck,
   Server,
@@ -15,18 +14,13 @@ import {
   Laptop,
   Key,
   Plus,
-  RefreshCw,
   Search,
   Filter,
-  Sliders,
   X,
-  ExternalLink,
-  ChevronRight,
   Cpu,
   Layers,
   Activity,
   Terminal,
-  Zap,
 } from 'lucide-react';
 
 interface CredentialProfile {
@@ -110,7 +104,6 @@ export default function DiscoveryPage() {
   const [activeTab, setActiveTab] = useState<'targets' | 'queue' | 'credentials' | 'history'>('targets');
   const [sources, setSources] = useState<DiscoverySource[]>([]);
   const [jobs, setJobs] = useState<DiscoveryJob[]>([]);
-  const [loading, setLoading] = useState(true);
   const [launchingSourceId, setLaunchingSourceId] = useState<string | null>(null);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [activeJobEvents, setActiveJobEvents] = useState<DiscoveryJobEvent[]>([]);
@@ -141,8 +134,6 @@ export default function DiscoveryPage() {
       }
     } catch (err) {
       console.error('Failed to load discovery data:', err);
-    } finally {
-      setLoading(false);
     }
   };
 

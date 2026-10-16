@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Workflow,
   Play,
-  Plus,
   CheckCircle2,
   AlertTriangle,
   Clock,
@@ -17,11 +16,6 @@ import {
   ArrowRight,
   Sparkles,
   Zap,
-  MoreVertical,
-  Check,
-  RotateCcw,
-  Sliders,
-  Bell,
   HardDrive,
   UserX,
 } from 'lucide-react';
@@ -139,22 +133,11 @@ export default function FlowBuilderPage() {
   const [activeTab, setActiveTab] = useState<'flows' | 'canvas' | 'logs'>('flows');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [search, setSearch] = useState('');
-  const [simulationRunning, setSimulationRunning] = useState(false);
-  const [simulationToast, setSimulationToast] = useState<string | null>(null);
 
   const toggleFlow = (id: string) => {
     setFlows((prev) =>
       prev.map((f) => (f.id === id ? { ...f, enabled: !f.enabled } : f))
     );
-  };
-
-  const runSimulation = (flow: AutomationFlow) => {
-    setSimulationRunning(true);
-    setTimeout(() => {
-      setSimulationRunning(false);
-      setSimulationToast(`Simulation succeeded: "${flow.name}" executed all ${flow.actions.length} actions without error.`);
-      setTimeout(() => setSimulationToast(null), 4000);
-    }, 1200);
   };
 
   const filteredFlows = flows.filter((f) => {
@@ -167,14 +150,6 @@ export default function FlowBuilderPage() {
 
   return (
     <div className="p-6 max-w-[1440px] mx-auto space-y-6 font-sans">
-      {/* Simulation Toast */}
-      {simulationToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-[13px] px-4 py-3 rounded-lg shadow-xl flex items-center gap-2.5 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-          <span>{simulationToast}</span>
-        </div>
-      )}
-
       {/* ─── PAGE HEADER ─── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">

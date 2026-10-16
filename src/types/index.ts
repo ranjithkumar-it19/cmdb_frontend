@@ -212,27 +212,6 @@ export interface RelationshipRecord {
   created_at: string;
 }
 
-export interface TopologyNode {
-  id: string;
-  label: string;
-  type: string;
-  status: string;
-  ip: string | null;
-}
-
-export interface TopologyEdge {
-  id: string;
-  source: string;
-  target: string;
-  type: string;
-  confidence: number;
-}
-
-export interface TopologyGraphResponse {
-  nodes: TopologyNode[];
-  edges: TopologyEdge[];
-}
-
 export interface VulnerabilityItem {
   id: string;
   cve_id: string;

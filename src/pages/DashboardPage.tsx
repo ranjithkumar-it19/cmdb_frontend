@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  CheckCircle,
   TrendingUp,
   Maximize2,
   Loader2,
@@ -17,7 +16,6 @@ import ServersAtRiskGauge from '../components/charts/ServersAtRiskGauge';
 export default function DashboardPage() {
   const [data, setData] = useState<AcmeRiskReviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [notification, setNotification] = useState<string | null>(null);
   const navigate = useNavigate();
 
   const loadData = async () => {
@@ -34,11 +32,6 @@ export default function DashboardPage() {
   useEffect(() => {
     loadData();
   }, []);
-
-  const showNotification = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3000);
-  };
 
   if (loading) {
     return (
@@ -58,15 +51,6 @@ export default function DashboardPage() {
 
   return (
     <div className="p-6 max-w-[1440px] mx-auto space-y-6 font-sans">
-      {/* Toast Notification */}
-      {notification && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-[13px] px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
-          <CheckCircle className="h-4 w-4 text-emerald-400" />
-          <span>{notification}</span>
-        </div>
-      )}
-
-
       {/* ─── TOP 3 KPI METRIC CARDS ─── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Card 1: Assets */}

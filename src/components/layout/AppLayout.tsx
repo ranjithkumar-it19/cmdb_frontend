@@ -17,12 +17,10 @@ import {
   ShieldAlert,
   CheckCircle2,
   X,
-  Globe,
   Sliders,
   FileText,
   Database,
   ArrowRight,
-  ShieldCheck,
 } from 'lucide-react';
 
 interface AppLayoutProps {
