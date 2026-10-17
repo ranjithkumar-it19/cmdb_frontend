@@ -289,21 +289,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
             {!collapsed && <span className="truncate">Diagrams</span>}
           </NavLink>
 
-          {/* 8. Flow Builder (Automations) */}
-          <NavLink
-            to="/flow-builder"
-            title={collapsed ? 'Flow Builder' : undefined}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 text-[13px] rounded-md transition-colors ${
-                isActive
-                  ? 'bg-slate-50 text-slate-900 font-semibold border-l-[3px] border-[#181929] rounded-l-none'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium'
-              } ${collapsed ? 'justify-center px-0' : ''}`
-            }
-          >
-            <Workflow className="h-4 w-4 shrink-0 text-slate-500" />
-            {!collapsed && <span className="truncate">Flow Builder</span>}
-          </NavLink>
         </div>
 
         {/* Bottom Status / Scanner Affordance */}
